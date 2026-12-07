@@ -3,6 +3,7 @@ node_modules
 .grok
 screenshots
 dist
+.netlify
 *.log
 .env
 .env.*
