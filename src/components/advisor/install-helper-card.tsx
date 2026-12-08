@@ -20,14 +20,14 @@ export function InstallHelperCard({ distro, answers }: { distro: Distro; answers
   return (
     <section className="rounded-2xl border border-border bg-surface p-4 sm:p-5">
       <p className="font-mono text-xs text-accent">helper · необязательно</p>
-      <h2 className="mt-1 text-lg font-semibold tracking-tight">Программа для записи</h2>
+      <h2 className="mt-1 text-lg font-semibold tracking-tight">Приложение для записи</h2>
       <p className="mt-2 text-sm leading-relaxed text-muted">
-        Гид выше остаётся: его можно пройти вручную через Rufus. Программа нужна, только если хотите, чтобы образ скачался и записался сам.
+        Гид выше остаётся, его можно пройти вручную. Если удобнее окно с кнопками, скачайте приложение: чёрной консоли не будет.
       </p>
       <ul className="mt-3 space-y-1.5 text-sm text-muted">
-        <li>Скачивает образ {distro.name}{image.isoUrl ? "" : " или ждёт файл с официальной страницы"}.</li>
-        <li>Показывает только флешки. Внутренний диск в список не попадает. Запись начинается после слова ERASE.</li>
-        <li>Может скопировать документы, изображения или выбранные папки на другой раздел. Оригиналы удаляются только если ввести DELETE, и только после проверки копии.</li>
+        <li>Скачивает образ {distro.name}{image.isoUrl ? " с полоской прогресса" : " или просит выбрать файл с официальной страницы"}.</li>
+        <li>Список только из флешек. Запись начинается после отдельного подтверждения, системный диск выбрать нельзя.</li>
+        <li>Документы, изображения и свои папки копируются на другой раздел. Удаление оригиналов — отдельная кнопка после проверки копии.</li>
       </ul>
       <div className="mt-4 flex flex-wrap gap-2">
         <button
@@ -36,15 +36,15 @@ export function InstallHelperCard({ distro, answers }: { distro: Distro; answers
           className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-accent px-3 text-sm font-semibold text-accent-ink"
         >
           <Download className="size-4" />
-          Windows .bat
+          Приложение Windows
         </button>
         <button
           type="button"
-          onClick={() => save(`distro-advisor-${distro.id}.sh`, linuxHelper(spec))}
+          onClick={() => save(`distro-advisor-${distro.id}.py`, linuxHelper(spec))}
           className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-border px-3 text-sm text-fg"
         >
           <Download className="size-4" />
-          Linux .sh
+          Приложение Linux
         </button>
       </div>
     </section>
