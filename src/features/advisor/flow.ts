@@ -19,13 +19,18 @@ export const EMPTY_ANSWERS: Answers = {
   de: null,
 };
 
-export function visibleSteps(answers: Answers): StepId[] {
+export function visibleSteps(answers: Answers, fromScan = false): StepId[] {
   const steps: StepId[] = ["experience", "priority"];
   if (answers.priority === "gaming" || answers.priority === "balance") steps.push("anticheat");
-  steps.push("gpu");
+  const skip = (id: StepId) => fromScan && answers[id] !== null;
+  if (!skip("gpu")) steps.push("gpu");
   if (answers.gpu === "nvidia") steps.push("nvidiaEase");
-  steps.push("ram", "cpu", "disk", "firmware", "pcType");
-  if (answers.pcType === "laptop") steps.push("hybrid");
+  if (!skip("ram")) steps.push("ram");
+  if (!skip("cpu")) steps.push("cpu");
+  if (!skip("disk")) steps.push("disk");
+  if (!skip("firmware")) steps.push("firmware");
+  if (!skip("pcType")) steps.push("pcType");
+  if (answers.pcType === "laptop" && !skip("hybrid")) steps.push("hybrid");
   steps.push("doesDev");
   if (answers.doesDev === "yes") steps.push("devStyle", "devAreas");
   steps.push("systemType", "de");
