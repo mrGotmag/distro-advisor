@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
+import { InstallHelperCard } from "@/components/advisor/install-helper-card";
 import { RufusStage } from "@/components/advisor/rufus-stage";
 import { SiteClicks } from "@/components/advisor/site-clicks";
 import { DISTROS } from "@/features/advisor/catalog";
@@ -52,6 +53,7 @@ function GuidePage() {
       </header>
       <SiteClicks distro={distro} answers={answers} />
       <RufusStage distro={distro} answers={answers} />
+      <InstallHelperCard distro={distro} answers={answers} />
       <section className="rounded-2xl border border-border bg-surface p-4 sm:p-5">
         <h2 className="mb-2 text-lg font-semibold">После установки</h2>
         <ul className="mb-3 space-y-1.5">
