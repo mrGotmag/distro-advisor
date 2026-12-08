@@ -7,6 +7,9 @@ export const EMPTY_ANSWERS: Answers = {
   gpu: null,
   nvidiaEase: null,
   ram: null,
+  cpu: null,
+  disk: null,
+  firmware: null,
   pcType: null,
   hybrid: null,
   doesDev: null,
@@ -21,7 +24,7 @@ export function visibleSteps(answers: Answers): StepId[] {
   if (answers.priority === "gaming" || answers.priority === "balance") steps.push("anticheat");
   steps.push("gpu");
   if (answers.gpu === "nvidia") steps.push("nvidiaEase");
-  steps.push("ram", "pcType");
+  steps.push("ram", "cpu", "disk", "firmware", "pcType");
   if (answers.pcType === "laptop") steps.push("hybrid");
   steps.push("doesDev");
   if (answers.doesDev === "yes") steps.push("devStyle", "devAreas");

@@ -81,7 +81,7 @@ export function AdvisorApp() {
       )}
 
       <footer className="mt-auto pt-10 text-center font-mono text-xs text-faint">
-        nobara · bazzite · pop_os · fedora · ubuntu · cachyos
+        nobara · bazzite · pop_os · fedora · ubuntu · mint · antix · cachyos
       </footer>
     </main>
   );

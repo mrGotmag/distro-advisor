@@ -45,11 +45,12 @@ function scriptFor(
   opts: { nvidia: boolean; dev: boolean; gaming: boolean; areas: Answers["devAreas"] },
 ): string {
   const lines: string[] = ["# Первый вход. Команды под ваши ответы. Проверьте их перед запуском."];
-  if (id === "ubuntu" || id === "popos") {
+  if (id === "ubuntu" || id === "popos" || id === "mint" || id === "antix") {
     lines.push("sudo apt update");
     if (opts.nvidia && id === "ubuntu") lines.push("sudo ubuntu-drivers install");
     if (opts.nvidia && id === "popos") lines.push("# NVIDIA уже в ISO. Обновление: sudo apt update && sudo apt upgrade");
-    if (opts.gaming) lines.push("sudo apt install -y steam");
+    if (opts.nvidia && (id === "mint" || id === "antix")) lines.push("sudo apt install -y nvidia-driver");
+    if (opts.gaming && id !== "antix") lines.push("sudo apt install -y steam");
     if (opts.dev) lines.push("sudo apt install -y build-essential git curl");
     if (opts.dev && opts.areas.includes("web")) lines.push("# Node: https://github.com/nvm-sh/nvm");
   } else if (id === "fedora" || id === "nobara") {

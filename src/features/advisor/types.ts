@@ -3,7 +3,10 @@ export type Priority = "gaming" | "dev" | "balance";
 export type Anticheat = "high" | "medium" | "low";
 export type Gpu = "nvidia" | "amd" | "intel" | "unknown";
 export type NvidiaEase = "easy" | "ok";
-export type Ram = "8" | "16" | "32";
+export type Ram = "2" | "4" | "8" | "16" | "32";
+export type Cpu = "modern" | "old64" | "i32";
+export type Disk = "ssd" | "hdd";
+export type Firmware = "uefi" | "bios";
 export type PcType = "desktop" | "laptop";
 export type YesNo = "yes" | "no";
 export type DevStyle = "fresh" | "compat" | "isolate";
@@ -18,6 +21,9 @@ export type Answers = {
   gpu: Gpu | null;
   nvidiaEase: NvidiaEase | null;
   ram: Ram | null;
+  cpu: Cpu | null;
+  disk: Disk | null;
+  firmware: Firmware | null;
   pcType: PcType | null;
   hybrid: YesNo | null;
   doesDev: YesNo | null;
@@ -34,6 +40,9 @@ export type StepId =
   | "gpu"
   | "nvidiaEase"
   | "ram"
+  | "cpu"
+  | "disk"
+  | "firmware"
   | "pcType"
   | "hybrid"
   | "doesDev"
@@ -58,7 +67,7 @@ export type StepDef = {
   options: Option[];
 };
 
-export type DistroId = "nobara" | "bazzite" | "popos" | "fedora" | "ubuntu" | "cachyos";
+export type DistroId = "nobara" | "bazzite" | "popos" | "fedora" | "ubuntu" | "cachyos" | "mint" | "antix";
 
 export type ScoreMap = Record<string, number>;
 

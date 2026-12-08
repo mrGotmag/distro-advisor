@@ -56,5 +56,19 @@ export function downloadFor(id: DistroId, answers: Answers): DownloadInfo {
           ? "В установщике можно выбрать ядро и проприетарный драйвер NVIDIA."
           : "В установщике выберите рабочий стол и ядро.",
       };
+    case "mint":
+      return {
+        label: "Скачать Linux Mint XFCE",
+        url: "https://linuxmint.com/download.php",
+        note: "На странице выберите редакцию Xfce, не Cinnamon: она легче и быстрее грузится на старом ПК.",
+      };
+    case "antix":
+      return {
+        label: answers.cpu === "i32" ? "Скачать antiX 32-bit" : "Скачать antiX",
+        url: "https://antixlinux.com/download/",
+        note: answers.cpu === "i32"
+          ? "Нужен образ с пометкой 32-bit (i386). 64-bit файл на этом процессоре не загрузится."
+          : "Берите полный 64-bit образ. Для совсем слабого ПК подойдёт также base, но полный проще.",
+      };
   }
 }

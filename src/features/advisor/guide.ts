@@ -10,8 +10,8 @@ export type GuideModel = {
   note: string;
   siteClicks: ClickStep[];
   rufusMode: "DD" | "ISO";
-  partition: "GPT";
-  target: "UEFI (без CSM)";
+  partition: "GPT" | "MBR";
+  target: string;
   filesystem: string;
   volumeLabel: string;
 };
@@ -31,20 +31,20 @@ export function guideFor(distro: Distro, answers: Answers): GuideModel {
   const rufusMode: "DD" | "ISO" = distro.id === "ubuntu" ? "ISO" : "DD";
 
   return {
-    isoName: isoLabel(distro.id, nvidia, deName),
+    isoName: isoLabel(distro.id, nvidia, deName, answers.cpu === "i32"),
     downloadUrl: dl.url,
     downloadLabel: dl.label,
     note: dl.note,
     siteClicks,
     rufusMode,
-    partition: "GPT",
-    target: "UEFI (без CSM)",
+    partition: answers.firmware === "bios" ? "MBR" : "GPT",
+    target: answers.firmware === "bios" ? "BIOS (CSM)" : "UEFI (без CSM)",
     filesystem: rufusMode === "DD" ? "задаёт сам образ" : "FAT32",
     volumeLabel: distro.name.replace(/[^A-Za-z0-9]/g, "").slice(0, 11).toUpperCase() || "LINUX",
   };
 }
 
-function isoLabel(id: Distro["id"], nvidia: boolean, de: string): string {
+function isoLabel(id: Distro["id"], nvidia: boolean, de: string, bits32: boolean): string {
   switch (id) {
     case "nobara":
       return "Nobara Desktop ISO";
@@ -58,6 +58,10 @@ function isoLabel(id: Distro["id"], nvidia: boolean, de: string): string {
       return "Ubuntu Desktop LTS ISO";
     case "cachyos":
       return `CachyOS Desktop · ${de}`;
+    case "mint":
+      return "Linux Mint Xfce ISO";
+    case "antix":
+      return bits32 ? "antiX 32-bit (i386) ISO" : "antiX 64-bit ISO";
   }
 }
 

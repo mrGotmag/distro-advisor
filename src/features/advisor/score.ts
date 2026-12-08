@@ -35,6 +35,14 @@ function categories(answers: Answers, distro: Distro): Category[] {
     const labels = { kde: "KDE Plasma", gnome: "GNOME", light: "Лёгкий DE", any: "DE" };
     cats.push({ id: "de", label: labels[answers.de], value: s[answers.de] ?? 5 });
   }
+  if (answers.ram === "2" || answers.ram === "4") {
+    cats.push({ id: "ram", label: "Мало памяти", value: s["ram" + answers.ram] ?? 5 });
+  }
+  if (answers.cpu === "old64" || answers.cpu === "i32") {
+    cats.push({ id: "cpu", label: answers.cpu === "i32" ? "32-bit" : "Старый CPU", value: s["cpu_" + answers.cpu] ?? 5 });
+  }
+  if (answers.disk === "hdd") cats.push({ id: "disk", label: "Загрузка с HDD", value: s.disk_hdd ?? 5 });
+  if (answers.firmware === "bios") cats.push({ id: "bios", label: "Legacy BIOS", value: s.fw_bios ?? 5 });
   if (answers.pcType === "laptop") {
     cats.push({ id: "laptop", label: "Ноутбуки", value: s.laptop ?? 5 });
     if (answers.hybrid === "yes") cats.push({ id: "hybrid", label: "Гибридная графика", value: s.hybrid_yes ?? 5 });
@@ -65,7 +73,18 @@ function rawScore(answers: Answers, distro: Distro): { score: number; reasons: s
     else if ((s.nvidia ?? 0) >= 8) pushUnique(reasons, "Хорошая поддержка NVIDIA");
   }
   if (answers.gpu === "amd" && (s.amd ?? 0) >= 8) pushUnique(reasons, "Отличная поддержка AMD");
-  score += (s["ram" + (answers.ram ?? "")] ?? 5) * 0.7;
+  const ramWeight = answers.ram === "2" || answers.ram === "4" ? 1.6 : 0.7;
+  score += (s["ram" + (answers.ram ?? "")] ?? 5) * ramWeight;
+  if ((answers.ram === "2" || answers.ram === "4") && (s["ram" + answers.ram] ?? 0) >= 8) {
+    pushUnique(reasons, "Нормально живёт при малом объёме памяти");
+  }
+  score += (s["cpu_" + (answers.cpu ?? "")] ?? 5) * 1.7;
+  if (answers.cpu === "i32" && (s.cpu_i32 ?? 0) >= 8) pushUnique(reasons, "Есть 32-bit образ, система вообще загрузится");
+  if (answers.cpu === "old64" && (s.cpu_old64 ?? 0) >= 8) pushUnique(reasons, "Подходит для старого 64-bit процессора");
+  score += (s["disk_" + (answers.disk ?? "")] ?? 5) * 1.2;
+  if (answers.disk === "hdd" && (s.disk_hdd ?? 0) >= 8) pushUnique(reasons, "Легче грузится с обычного жёсткого диска");
+  score += (s["fw_" + (answers.firmware ?? "")] ?? 5) * 1.4;
+  if (answers.firmware === "bios" && (s.fw_bios ?? 0) >= 8) pushUnique(reasons, "Ставится и грузится в Legacy BIOS");
   score += (s[answers.pcType ?? ""] ?? 5) * 0.9;
   if (answers.pcType === "laptop" && answers.hybrid) {
     const hKey = answers.hybrid === "yes" ? "hybrid_yes" : "hybrid_no";
